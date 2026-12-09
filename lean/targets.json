@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-234343-3273-BuGuJaffeMixedStateInverseSumset",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d$ be prime and let $s,t\\in\\mathbb Z_d$ be nonzero with $s^2+t^2=1$. For a density matrix $\\rho$ on $\\mathbb C^d$, set $\\sigma=\\mathcal M(\\rho)$ and $\\tau=\\rho\\boxtimes_{s,t}\\rho$, where $\\mathcal M$ is the mean state and $\\boxtimes_{s,t}$ is the quantum convolution of Definition 10. Put\n$$\n\\delta_q[\\rho]=\\exp(S(\\tau)-S(\\rho)),\\qquad R=\\operatorname{rank}(\\sigma),\\qquad\n\\lambda=(1-\\operatorname{MG}(\\rho))^2,\\qquad\nA=1+\\lambda\\bigl(R\\operatorname{Tr}(\\rho^2)-1\\bigr).\n$$\nDoes every such choice and every real $C$ with $1<\\delta_q[\\rho]\\le C$, $A>0$, and $\\log R-\\log A>0$ satisfy the bound proposed in Remark 45?\n$$\nD(\\rho\\Vert\\sigma)\\le \\frac{\\log R}{\\log R-\\log A}\\log C.\n$$",
+          "title": "Bu–Gu–Jaffe’s single-qudit mixed-state quantum inverse sumset bound",
+          "value": "The proposed estimate asks whether the entropy gained by self-convolution controls the relative entropy to the mean state through the input purity, mean-state rank and magic gap."
+        },
+        "zh": {
+          "statement": "设 $d$ 为素数，$s,t\\in\\mathbb Z_d$ 均非零且 $s^2+t^2=1$。对 $\\mathbb C^d$ 上的密度矩阵 $\\rho$，令 $\\sigma=\\mathcal M(\\rho)$、$\\tau=\\rho\\boxtimes_{s,t}\\rho$，其中 $\\mathcal M$ 为均值态，$\\boxtimes_{s,t}$ 为定义 10 的量子卷积。令\n$$\n\\delta_q[\\rho]=\\exp(S(\\tau)-S(\\rho)),\\qquad R=\\operatorname{rank}(\\sigma),\\qquad\n\\lambda=(1-\\operatorname{MG}(\\rho))^2,\\qquad\nA=1+\\lambda\\bigl(R\\operatorname{Tr}(\\rho^2)-1\\bigr).\n$$\n对任意上述选择和任意满足 $1<\\delta_q[\\rho]\\le C$、$A>0$、$\\log R-\\log A>0$ 的实数 $C$，评注 45 提出的上界是否成立？\n$$\nD(\\rho\\Vert\\sigma)\\le \\frac{\\log R}{\\log R-\\log A}\\log C.\n$$",
+          "title": "Bu–Gu–Jaffe 混合态量子逆和集界的单量子多能级系统情形",
+          "value": "该上界问能否通过输入态的纯度、均值态的秩和魔性间隙，用自卷积增加的熵控制输入态到均值态的相对熵。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kaifeng Bu",
+          "Weichen Gu",
+          "Arthur Jaffe"
+        ],
+        "locator": "§IV.D, PDF p. 13, Remark 45, Eq. (58), in the sentence beginning “In addition, we also expect that the property (2) in Theorem 44 holds”. The doubling hypothesis comes from Theorem 44(2), PDF p. 12.",
+        "path": "README.md",
+        "prior_credit": "Bu, Gu and Jaffe prove the pure-state bound in Theorem 44(2), Eq. (56). In Remark 45 they propose the mixed-state bound (58) and obtain the estimate (59), which subtracts the input entropy in the numerator and denominator and assumes the resulting denominator is positive.",
+        "revision": "bf6145ed13a9091eff7e23110c698145febd187a",
+        "sha256": "0b3e69d11226aa7aeff817c7dbc33a74c28a48866115b01fced5214f8bd6f199"
+      },
+      "state": "preparing",
+      "target_digest": "bc80b4a344406c51839e8b41abc88f9d28685cd09481575e49506396b1f8f133"
+    }
+  }
 }
