@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "In dimension two the only nonzero residue is one, and the sum of its two squares is zero in ZMod 2.",
+      "clause": "dimension-and-parameters",
+      "conclusion": "For each admissible pair the remaining implications ask for the same upper bound with that pair fixed.",
+      "definitions": "The one-qudit space has a cyclic computational basis indexed by ZMod d, the field used for the parameter equations.",
+      "dependencies": "The prime binder gives the residue field domain, and the NeZero instance supports the matrix definitions.",
+      "hypotheses": "Primality, nonzero s and t, and the equation s squared plus t squared equals one are explicit Lean premises.",
+      "nonvacuity": "In dimension seven the pair (2, 2) is nonzero and its squared sum is eight, congruent to one.",
+      "quantifiers": "Every prime natural dimension and every admissible ordered pair of residues is quantified before the states and C.",
+      "scope_and_credit": "Section II and Definition 10 give these parameter restrictions for general n. Here the matrix domain specializes to one qudit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trace one excludes the zero matrix, while positive semidefiniteness permits zero eigenvalues and rank deficiency.",
+      "clause": "density-matrices",
+      "conclusion": "Trace purity and the trace expressions for entropy are evaluated on the matrix values of the density states.",
+      "definitions": "The subtype in Lean consists of complex square matrices that are positive semidefinite and have trace one.",
+      "dependencies": "The CStarMatrix order supplies positive semidefiniteness for the complex matrix and Matrix.trace imposes its normalization.",
+      "hypotheses": "The input state is arbitrary in this subtype, so the formulation permits mixed states and also includes pure states.",
+      "nonvacuity": "The archived input is an equal mixture of two orthogonal computational basis states and belongs to the subtype.",
+      "quantifiers": "The input and both derived states are universally quantified as density matrices on the same basis.",
+      "scope_and_credit": "The state convention is that of section II and Definition 1, restricted here to the single-qudit basis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Definition 10 requires the nonzero pair. The separate multi-input qubit convolution falls outside this target.",
+      "clause": "convolution-and-derived-states",
+      "conclusion": "The equation for tau identifies its matrix with the right partial trace of the conjugated product of the input with itself.",
+      "definitions": "The permutation sends (i,j) to (si+tj,-ti+sj). Conjugation acts on a Kronecker product before tracing the right factor.",
+      "dependencies": "The equality for tau and the entropy difference depend on convolution, partialTraceRight, and the matrix adjoint.",
+      "hypotheses": "The determinant s squared plus t squared equals one, so the basis map is invertible and its permutation matrix is unitary.",
+      "nonvacuity": "The registered witness at s=t=2 supplies the actual self-convolution density matrix with weights at levels zero, two, and four.",
+      "quantifiers": "Every permitted pair acts on the two matrix arguments. The target uses the same input in both positions and fixes the output by equality.",
+      "scope_and_credit": "Definition 10 and equations (6) and (7) specify this convolution on the product basis. The target takes n equal to one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index shifts are cyclic modulo d. Dimension two contributes no instances satisfying the convolution hypotheses.",
+      "clause": "weyl-and-characteristic-function",
+      "conclusion": "The characteristic coefficient is the trace of the input times the Weyl operator evaluated at both negated indices.",
+      "definitions": "The phase is the negative product exponent of omega to the power (d+1)/2. The clock precedes the shift in the matrix product.",
+      "dependencies": "The Weyl definition uses windowRoot, clockMatrix, and shiftMatrix, and charFun applies the matrix trace.",
+      "hypotheses": "For every admissible prime dimension d is odd. The d-th root phase permits the negative exponent to be taken as a residue representative.",
+      "nonvacuity": "The witness evaluates these definitions at d=7, with modulus one only at the zero pair.",
+      "quantifiers": "The phase and characteristic function are evaluated at every pair p and q of basis residues for the same input state.",
+      "scope_and_credit": "Section II gives the local phase and clock-before-shift order between equations (1) and (2). Definition 1 gives the negative indices in the characteristic function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity Weyl coefficient is one. A singular mean state is handled on its support, which contains the input support.",
+      "clause": "mean-state-and-rank",
+      "conclusion": "The output state in the relative entropy is sigma and the real number r in the bound is the cast of its natural rank.",
+      "definitions": "The filtered Weyl expansion has normalization 1/d at n=1, and R is the rank of the reconstructed mean matrix.",
+      "dependencies": "The construction combines the reconstruction in Definition 1 with the modulus-one filter in Definition 6 and the target equality for sigma.",
+      "hypotheses": "The equality for sigma requires its underlying matrix to be this mean state, making it a trace-one matrix of positive rank.",
+      "nonvacuity": "The recorded witness has mean state I/7 and rank seven, so the rank and its logarithm are defined.",
+      "quantifiers": "Each input state defines one mean matrix. The sum ranges over all residue pairs whose characteristic coefficients have modulus one.",
+      "scope_and_credit": "The mean-state rule is equation (5), and Theorem 15 identifies R as the mean-state rank in the same source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set gives gap zero and hence lambda one. Zero coefficients and coefficients of modulus one are excluded from the maximum.",
+      "clause": "magic-gap-and-purity",
+      "conclusion": "The factor l is the square of one minus the gap and multiplies r times purity minus one inside A.",
+      "definitions": "The gap is one minus the maximum modulus on the nonzero support with modulus different from one. Purity is the trace of rho squared.",
+      "dependencies": "The computation uses charFun, the finite filtered supremum of complex moduli, and the real part of the trace of the matrix square.",
+      "hypotheses": "The finite supremum requires a nonempty selected set. A separate branch implements the empty-set convention in Definition 8.",
+      "nonvacuity": "The fixed proof uses the witness purity of one half and a gap factor between zero and one to establish the logarithm domain.",
+      "quantifiers": "The gap and purity are functions of the same arbitrary state rho. The maximum ranges over the finite set of selected coefficients.",
+      "scope_and_credit": "Definition 8 supplies the magic-gap convention. Equation (58) and its surrounding discussion supply the factor and the input purity term.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues contribute zero to the entropy trace. On the mean-state support the logarithm in the relative entropy is defined.",
+      "clause": "entropy-and-relative-entropy",
+      "conclusion": "The negative trace defines the von Neumann entropy for the doubling constant. The trace of rho times the log difference gives the left side of (58).",
+      "definitions": "Both formulas are natural-log trace expressions. Lean takes their real parts using the spectral matrix logarithm.",
+      "dependencies": "The definitions use Definitions 12 and 13, the mean-state support property, and Mathlib continuous functional calculus.",
+      "hypotheses": "For the chosen sigma, the unit-modulus Weyl coefficients constrain the support of rho to the common eigenspace retained by the mean state.",
+      "nonvacuity": "The archived witness uses the full-rank mean state I/7, so its relative entropy has no singular denominator state.",
+      "quantifiers": "The entropy applies separately to each density state. The relative entropy is ordered with rho first and its mean state sigma second.",
+      "scope_and_credit": "Equations (8) and (10) give these entropy expressions. The positivity domain in the target applies to the scalar logarithms on the right.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at c = delta is allowed. The strict lower bound removes delta = 1 and also ensures c > 0.",
+      "clause": "doubling-constant-and-state-equalities",
+      "conclusion": "Once the two equalities and doubling premise hold, the right side of (58) uses the logarithm of that same c.",
+      "definitions": "The derived matrices are fixed by sigma and tau equalities. Delta is the exponential of the output entropy minus the input entropy.",
+      "dependencies": "Definition 42 and equation (53) supply the doubling constant from the entropy and convolution definitions.",
+      "hypotheses": "The two implications 1 < delta and delta ≤ c express the inherited doubling premise from Theorem 44(2).",
+      "nonvacuity": "The witness sets c equal to the exponential of half of log 2, and the fixed result certifies that delta equals c and exceeds one.",
+      "quantifiers": "For each input and admissible pair the target imposes the bound for every real c above or equal to the resulting doubling constant.",
+      "scope_and_credit": "Remark 45 extends part (2) of Theorem 44 to mixed states, retaining the direction and the doubling condition from PDF page 12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero denominator is excluded, as are nonpositive log arguments. The extra entropy correction in (59) has its own denominator condition.",
+      "clause": "logarithm-domain",
+      "conclusion": "The positivity premises place equation (58) in its ordinary real logarithm domain and permit division by the stated denominator.",
+      "definitions": "The scalar A abbreviates one plus the gap factor times the difference between rank-weighted purity and one.",
+      "dependencies": "The scalar expressions use meanRank, gapFactor, purity and Real.log, with natural rank cast to the reals.",
+      "hypotheses": "Lean explicitly assumes A positive and log r minus log A positive. The density and doubling premises give positive r and c.",
+      "nonvacuity": "For the archived witness the fixed proof establishes A in [1, 7/2] and log 7 minus log A at least log 2.",
+      "quantifiers": "The log-domain conditions apply to every candidate input and depend on the rank, purity, and magic gap of that input.",
+      "scope_and_credit": "The positive-domain restriction is part of the frozen single-qudit reading of equation (58). It is recorded explicitly in the manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case c = delta is included. The pure-state purity of one specializes the algebraic term to the form in equation (56).",
+      "clause": "inverse-sumset-bound",
+      "conclusion": "The comparison is relative entropy ≤ the stated right-hand expression. The solution declares the negation of that universal conditional proposition.",
+      "definitions": "The numerator is log r, and the denominator subtracts log A before the quotient is multiplied by log c.",
+      "dependencies": "The Lean result refers to the proposition using the same entropy order and rank and gap expressions as the frozen target.",
+      "hypotheses": "The conclusion uses the preceding state equalities, strict doubling premise and positive log-domain premises.",
+      "nonvacuity": "The registered relative entropy of the witness exceeds the proposed right side while all target antecedents hold.",
+      "quantifiers": "The conditional upper bound is universally asserted for each permissible dimension, pair, input and real c.",
+      "scope_and_credit": "Bu, Gu and Jaffe propose equation (58) in Remark 45 and derive the entropy-corrected (59). TrureTuring supplies the fixed refutation of the frozen case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7c685f2f4c920c904f66713bb840520540cdf0ef62591440e96b23392b193c80",
+  "repository": "lean4human/L4H-20261209-234343-3273-BuGuJaffeMixedStateInverseSumset",
+  "reviewer_operation": "site-review-USNhtB-XYEl5YNGfKPLV8Zrn13v7ZLsgvy_pAWpQL48",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript fixes the single-qudit positive-denominator case of Remark 45, equation (58). The clauses cover the prime and convolution parameters, density matrices, Weyl and characteristic coefficients, convolution and mean-state identities, rank, gap, purity, entropy, doubling assumptions, both log-domain restrictions and the upper bound. The general n-qudit scope, the separate qubit convolution and the entropy correction in (59) are each accounted for in the source comparison.",
+  "source_digest": "0b3e69d11226aa7aeff817c7dbc33a74c28a48866115b01fced5214f8bd6f199",
+  "target_id": "proposition"
+}

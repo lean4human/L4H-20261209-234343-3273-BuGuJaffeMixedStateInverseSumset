@@ -24,6 +24,30 @@
           "value": "该上界问能否通过输入态的纯度、均值态的秩和魔性间隙，用自卷积增加的熵控制输入态到均值态的相对熵。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension two admits no nonzero normalized pair for Definition 10. The strict doubling assumption excludes equality at one, and the positivity conditions exclude invalid log arguments and zero denominators.",
+        "correspondence": {
+          "conclusion": "The upper bound for relative entropy to the mean state uses log R divided by log R minus log A, multiplied by log C, with A determined by input purity and the squared magic-gap factor.",
+          "correspondence": "The frozen Lean binders express the universal conditional bound. The equations for the auxiliary density states impose the mean state and the self-convolution, and the final comparison has the direction of (58).",
+          "definitions": "The matrix expressions specialize the clock, shift and local Weyl operators of section II, Definitions 1, 6, 8, 10, 12, 13 and 42, and the mean-state rank convention in Theorem 15 to one qudit.",
+          "hypotheses": "The local dimension is prime and the two nonzero parameters satisfy the normalization of Definition 10. The doubling constant exceeds one and is bounded by real C. The logarithm argument and denominator are positive.",
+          "reviewer": "site-review-USNhtB-XYEl5YNGfKPLV8Zrn13v7ZLsgvy_pAWpQL48",
+          "scope": "The frozen target explicitly sets n to one, uses Definition 10, and restricts to positive A and a positive denominator. Remark 45 poses the general n-qudit expectation. The registered witness already violates its one-qudit instance.",
+          "source_statement": "Bu, Gu, and Jaffe, arXiv:2401.14385v3, PDF page 13, section IV.D, Remark 45, equation (58), with the doubling hypothesis inherited from Theorem 44(2) on PDF page 12."
+        },
+        "dependencies": "The frozen target imports Mathlib for matrices, finite fields and sums, and spectral calculus. The proof candidate imports the pinned TrureTuring module to cite the registered refutation.",
+        "domains": "The matrix indices lie in the prime residue field ZMod d, the entries are complex, and the entropies, trace purity, magic-gap factor, logarithms, and C are real.",
+        "evidence": {
+          "audit_sha256": "c501fad5b2eca79b1c4918c38579ac44c9b807addc354f8d8d635982a6bae975",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7c685f2f4c920c904f66713bb840520540cdf0ef62591440e96b23392b193c80"
+        },
+        "nonvacuity": "The fixed seven-dimensional witness uses s=t=2 and the equal mixture of basis levels zero and one. Its mean state is I/7, and the proof establishes both positivity conditions and 1 < delta = C.",
+        "preparer": "site-publication-bf6145ed13a9091eff7e23110c698145febd187a",
+        "reviewer": "site-review-USNhtB-XYEl5YNGfKPLV8Zrn13v7ZLsgvy_pAWpQL48",
+        "source_sha256": "0b3e69d11226aa7aeff817c7dbc33a74c28a48866115b01fced5214f8bd6f199",
+        "target_digest": "bc80b4a344406c51839e8b41abc88f9d28685cd09481575e49506396b1f8f133"
+      },
       "source": {
         "authors": [
           "Kaifeng Bu",
@@ -36,7 +60,7 @@
         "revision": "bf6145ed13a9091eff7e23110c698145febd187a",
         "sha256": "0b3e69d11226aa7aeff817c7dbc33a74c28a48866115b01fced5214f8bd6f199"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bc80b4a344406c51839e8b41abc88f9d28685cd09481575e49506396b1f8f133"
     }
   }
